@@ -1,0 +1,76 @@
+/* === ADAPTACIÓN PC VS CELULAR === */
+.es-celular .solo-pc { display: none !important; }
+.es-compu .solo-movil { display: none !important; }
+
+/* Ocultar Tamagotchi en celular durante minijuegos */
+body.juego-movil-activo > *:not(.vista-movil-full):not(#btn-volver-movil) {
+    display: none !important;
+}
+
+.vista-movil-full {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100dvh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    z-index: 9999 !important;
+    background: #141625 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    touch-action: none !important;
+    user-select: none !important;
+}
+
+/* Ocultar textos/botones internos extra en celular, dejando solo el juego y game-over */
+.vista-movil-full > *:not(canvas):not(#grid-topos):not(.simon-grid):not(.contenedor-simon):not([id^="fin-"]):not(.oculto) {
+    display: none !important;
+}
+
+.vista-movil-full canvas {
+    width: 100vw !important;
+    height: 100dvh !important;
+    max-width: none !important;
+    max-height: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    touch-action: none !important;
+}
+
+.vista-movil-full #grid-topos,
+.vista-movil-full .simon-grid,
+.vista-movil-full .contenedor-simon {
+    width: 92vw !important;
+    height: 72dvh !important;
+    max-width: 500px !important;
+}
+
+.vista-movil-full [id^="fin-"] {
+    position: fixed !important;
+    z-index: 10000 !important;
+}
+
+#btn-volver-movil {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 10002;
+    padding: 10px 14px;
+    font-family: "Press Start 2P", monospace;
+    font-size: 11px;
+    background: rgba(20, 22, 37, 0.85);
+    color: #fff;
+    border: 2px solid #fff;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Botones principales más cómodos en celular */
+@media (max-width: 768px) {
+    .botones-accion button, .menu-botones button, .btn-rect {
+        min-height: 44px;
+        touch-action: manipulation;
+    }
+}
